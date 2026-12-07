@@ -1,10 +1,10 @@
 shared:
   ci_passed: &ci_passed
-    - status-success=build
-    - status-success=test
+    - check-success=build
+    - check-success=test
     - or:
-        - status-success=percy/daveshepherd.github.io
-        - status-success=snapshot-skipped
+        - check-success=percy/daveshepherd.github.io
+        - check-success=snapshot-skipped
 
 merge_queue:
   max_parallel_checks: 1

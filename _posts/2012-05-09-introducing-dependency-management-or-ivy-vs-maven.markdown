@@ -22,7 +22,7 @@ The first big difference between Ant builds and Maven builds is that Maven focus
 
 To illustrate this I have developed a simple Java archive (JAR) without any dependencies that will be compiled and packaged into the output artifact (JAR file). I have created both an Ant build script and and a Maven project definition to do build this project.
 
-Ant build script - build.xml ([get project source][simple-jar-ant]):
+Ant build script - build.xml:
 
 {% highlight xml %}
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -43,7 +43,7 @@ Ant build script - build.xml ([get project source][simple-jar-ant]):
 
 Running `ant package` for this project will compile the main java code, package the project's artifact (JAR file) and place it into the `target` directory.
 
-Maven project definition - pom.xml ([get project source][simple-jar-mvn]):
+Maven project definition - pom.xml:
 
 {% highlight xml %}
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -64,7 +64,7 @@ In this simple example there is little difference in the complexity between Ant 
 
 Most Java projects will hopefully have at least some unit tests and in order to ensure the project remains stable the tests should executed as part of the build. This example introduces two items to the build; the JUnit test source files which are placed in the test directory and the JUnit library that is required to compile and execute the tests. The external dependency will be defined by the project and the build will ensure that the correct version is made available to the compilation and execution of the tests.
 
-Ant build script - build.xml ([get project source][simple-jar-test-ivy]):
+Ant build script - build.xml:
 
 {% highlight xml %}
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -138,7 +138,7 @@ As you can see from the output, one test was run and there were no failures or e
 [junit] Tests run: 1, Failures: 0, Errors: 0, Time elapsed: 0.015 sec
 {% endhighlight %}
 
-Maven project definition - pom.xml ([get project source][simple-jar-test-mvn]):
+Maven project definition - pom.xml:
 
 {% highlight xml %}
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -184,18 +184,9 @@ I have two outstanding concerns with Maven at this point:
 
 I am going to attempt to address these concerns as my investigation continues.
 
-## Source Code for Examples
-
-You can download and run the complete projects used in this article from [bitbucket][bitbucket]
-
 [software-building-hell]: {{ site.baseurl }}/2012-04-software-building-hell
 [ivy]: https://ant.apache.org/ivy/
 [maven]: https://maven.apache.org/
 [ant]: https://ant.apache.org/
 [m2-comparison]: https://ant.apache.org/ivy/m2comparison.html
 [stackoverflow]: https://stackoverflow.com/questions/318804/maven-or-ivy-for-managing-dependencies-from-ant
-[simple-jar-ant]: https://bitbucket.org/daveshepherd/examples/src/80282593a97a/simple-jar-ant/
-[simple-jar-mvn]: https://bitbucket.org/daveshepherd/examples/src/80282593a97a/simple-jar-mvn/
-[simple-jar-test-ivy]: https://bitbucket.org/daveshepherd/examples/src/80282593a97a/simple-jar-test-ivy/
-[simple-jar-test-mvn]: https://bitbucket.org/daveshepherd/examples/src/80282593a97a/simple-jar-test-mvn/
-[bitbucket]: https://bitbucket.org/daveshepherd/examples/src

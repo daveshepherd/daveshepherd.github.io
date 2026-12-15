@@ -17,8 +17,6 @@ To group configuration together and to provide a central place to build from we 
 
 ![Diagram of Multi-Module example][multi-module-maven]
 
-The example project refered to in this article is available on [bitbucket][bitbucket-examples].
-
 ## The Parent pom
 
 The parent pom is used to group the child modules together and the centralise common configuration.
@@ -164,4 +162,3 @@ if you also build the project’s dependencies then add the “also-make” para
 Alternatively, you can navigate to the child module and run maven, this will automatically pick up the parent pom.
 
 [multi-module-maven]: {{ site.baseurl }}/assets/multi-module-mvn.png
-[bitbucket-examples]: https://bitbucket.org/daveshepherd/examples/src/de8d67762528/multi-module-mvn/
